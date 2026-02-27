@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>朝外17班 · 班级论坛</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+        }
+
+        body {
+            background: #f0f2f5;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            padding: 2rem 1rem;
+        }
+
+        .forum-container {
+            max-width: 800px;
+            width: 100%;
+            background: white;
+            border-radius: 32px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+            padding: 2rem 1.5rem;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .header h1 {
+            font-size: 2.4rem;
+            font-weight: 600;
+            background: linear-gradient(145deg, #1e3c72, #2a5298);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.5px;
+        }
+
+        .header p {
+            color: #64748b;
+            margin-top: 0.25rem;
+        }
+
+        .post-form {
+            background: #f8fafc;
+            border-radius: 24px;
+            padding: 1.5rem;
+            margin-bottom: 2.5rem;
+            border: 1px solid #e2e8f0;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+        }
+
+        .form-row input {
+            flex: 1 1 200px;
+            padding: 14px 18px;
+            border: 1px solid #cbd5e1;
+            border-radius: 40px;
+            font-size: 0.95rem;
+            background: white;
+            transition: 0.15s;
+        }
+
+        .form-row input:focus {
+            outline: none;
+            border-color: #2a5298;
+            box-shadow: 0 0 0 3px rgba(42, 82, 152, 0.1);
+        }
+
+        .form-row textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border: 1px solid #cbd5e1;
+            border-radius: 24px;
+            font-size: 0.95rem;
+            resize: vertical;
+            min-height: 100px;
+            background: white;
+            transition: 0.15s;
+        }
+
+        .form-row textarea:focus {
+            outline: none;
+            border-color: #2a5298;
+            box-shadow: 0 0 0 3px rgba(42, 82, 152, 0.1);
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .btn {
+            background: white;
+            border: 1px solid #cbd5e1;
+            padding: 10px 28px;
+            border-radius: 40px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: #1e293b;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: #1e3c72;
+            border-color: #1e3c72;
+            color: white;
+            box-shadow: 0 4px 6px rgba(30, 60, 114, 0.2);
+        }
+
+        .btn-primary:hover {
+            background: #2a5298;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 12px rgba(42, 82, 152, 0.25);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .posts-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 1.2rem;
+            padding: 0 0.25rem;
+        }
+
+        .posts-header h2 {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #0f172a;
+        }
+
+        .post-count {
+            background: #e2e8f0;
+            color: #334155;
+            padding: 4px 12px;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .post-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .post-card {
+            background: #ffffff;
+            border: 1px solid #e9eef2;
+            border-radius: 20px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+            transition: all 0.2s;
+        }
+
+        .post-card:hover {
+            border-color: #b9c9da;
+            box-shadow: 0 8px 24px rgba(0, 20, 40, 0.06);
+        }
+
+        .post-meta {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .post-author {
+            font-weight: 600;
+            color: #0f172a;
+            background: #eef2ff;
+            padding: 4px 14px;
+            border-radius: 40px;
+            font-size: 0.9rem;
+        }
+
+        .post-time {
+            color: #64748b;
+            font-size: 0.85rem;
+        }
+
+        .post-content {
+            color: #1e293b;
+            line-height: 1.6;
+            font-size: 1rem;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: #94a3b8;
+            background: #f8fafc;
+            border-radius: 32px;
+            border: 1px dashed #cbd5e1;
+        }
+
+        .empty-state p {
+            margin-top: 8px;
+            font-size: 1.1rem;
+        }
+
+        .loader {
+            text-align: center;
+            padding: 2rem;
+            color: #64748b;
+        }
+
+        .footer-note {
+            margin-top: 2.5rem;
+            text-align: center;
+            font-size: 0.85rem;
+            color: #94a3b8;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 1.5rem;
+        }
+    </style>
+    <!-- 引入 LeanCloud JavaScript SDK -->
+    <script src="https://unpkg.com/leancloud-storage@4.13.1/dist/av-min.js"></script>
+</head>
+<body>
+    <div class="forum-container">
+        <div class="header">
+            <h1>🌐 朝外17班</h1>
+            <p>同窗絮语 · 云端留存 (LeanCloud)</p>
+        </div>
+
+        <!-- 发帖卡片 -->
+        <div class="post-form">
+            <div class="form-row">
+                <input type="text" id="authorInput" placeholder="你的名字（如：大胃袋）" maxlength="30">
+            </div>
+            <div class="form-row">
+                <textarea id="contentInput" placeholder="写下你想分享的内容……" maxlength="1000" rows="3"></textarea>
+            </div>
+            <div class="form-actions">
+                <button class="btn btn-primary" id="submitPost">发布留言</button>
+            </div>
+        </div>
+
+        <!-- 帖子列表区域 -->
+        <div class="posts-header">
+            <h2>📋 班级留言板</h2>
+            <span class="post-count" id="postCount">0</span>
+        </div>
+
+        <div id="postListContainer" class="post-list">
+            <div class="loader" id="loader">⏳ 加载帖子...</div>
+        </div>
+
+        <div class="footer-note">
+            ⭐ 每一句话都是我们共同的回忆 · 数据云端永久保存
+        </div>
+    </div>
+
+    <script>
+        // ========== 1. 初始化 LeanCloud (已填入您的 App ID 和 Key) ==========
+        const APP_ID = 'uPiYhiFWuPn6oFMi5lKMHUUp-gzGzoHsz';
+        const APP_KEY = 'Kk5hAxTqGAPKzPplSAMknU9N';
+        AV.init({ appId: APP_ID, appKey: APP_KEY });
+
+        // ========== 2. DOM 元素 ==========
+        const authorInput = document.getElementById('authorInput');
+        const contentInput = document.getElementById('contentInput');
+        const submitBtn = document.getElementById('submitPost');
+        const postListContainer = document.getElementById('postListContainer');
+        const postCountSpan = document.getElementById('postCount');
+        const loader = document.getElementById('loader');
+
+        // ========== 3. 辅助函数：格式化时间 ==========
+        function formatTime(date) {
+            if (!date) return '刚刚';
+            const now = new Date();
+            const diffMs = now - date;
+            const diffSec = Math.floor(diffMs / 1000);
+            const diffMin = Math.floor(diffSec / 60);
+            const diffHour = Math.floor(diffMin / 60);
+            const diffDay = Math.floor(diffHour / 24);
+
+            if (diffSec < 10) return '刚刚';
+            if (diffMin < 1) return `${diffSec} 秒前`;
+            if (diffHour < 1) return `${diffMin} 分钟前`;
+            if (diffDay < 1) return `${diffHour} 小时前`;
+            if (diffDay < 30) return `${diffDay} 天前`;
+
+            // 超过30天显示具体日期
+            return `${date.getFullYear()}-${(date.getMonth()+1).toString().padStart(2,'0')}-${date.getDate().toString().padStart(2,'0')}`;
+        }
+
+        // ========== 4. 渲染帖子列表 ==========
+        function renderPosts(posts) {
+            if (posts.length === 0) {
+                postListContainer.innerHTML = `
+                    <div class="empty-state">
+                        <span style="font-size: 3rem;">📭</span>
+                        <p>还没有留言，来当第一个发言的人吧！</p>
+                    </div>
+                `;
+                postCountSpan.innerText = '0';
+                return;
+            }
+
+            let html = '';
+            posts.forEach(post => {
+                const author = post.get('author') || '匿名';
+                const content = post.get('content') || '';
+                const createdAt = post.createdAt; // JavaScript Date 对象
+                const timeStr = formatTime(createdAt);
+
+                html += `
+                    <div class="post-card">
+                        <div class="post-meta">
+                            <span class="post-author">${escapeHtml(author)}</span>
+                            <span class="post-time">${timeStr}</span>
+                        </div>
+                        <div class="post-content">${escapeHtml(content).replace(/\n/g, '<br>')}</div>
+                    </div>
+                `;
+            });
+            postListContainer.innerHTML = html;
+            postCountSpan.innerText = posts.length;
+        }
+
+        // 简单的转义，防止 XSS
+        function escapeHtml(unsafe) {
+            return unsafe.replace(/[&<>"]/g, function(m) {
+                if(m === '&') return '&amp;';
+                if(m === '<') return '&lt;';
+                if(m === '>') return '&gt;';
+                if(m === '"') return '&quot;';
+                return m;
+            });
+        }
+
+        // ========== 5. 从 LeanCloud 加载帖子 ==========
+        async function loadPosts() {
+            loader.style.display = 'block';
+            try {
+                const query = new AV.Query('Post');
+                query.descending('createdAt'); // 按创建时间倒序（最新的在前）
+                query.limit(100); // 限制最多显示100条，可根据需要调整
+                const results = await query.find();
+                renderPosts(results);
+            } catch (error) {
+                console.error('加载帖子失败:', error);
+                postListContainer.innerHTML = `<div class="empty-state">❌ 加载失败，请刷新重试</div>`;
+            } finally {
+                loader.style.display = 'none';
+            }
+        }
+
+
+        async function publishPost() {
+            const author = authorInput.value.trim();
+            const content = contentInput.value.trim();
+
+            if (!author) {
+                alert('请输入你的名字');
+                return;
+            }
+            if (!content) {
+                alert('内容不能为空');
+                return;
+            }
+
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = '发布中...';
+
+            try {
+
+                const Post = AV.Object.extend('Post');
+                const post = new Post();
+                post.set('author', author);
+                post.set('content', content);
+
+                await post.save();
+
+
+                authorInput.value = '';
+                contentInput.value = '';
+                await loadPosts();
+            } catch (error) {
+                console.error('发布失败:', error);
+                alert('发布失败，请稍后重试');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = '发布留言';
+            }
+        }
+
+        submitBtn.addEventListener('click', publishPost);
+        loadPosts();
+    </script>
+</body>
+</html>
